@@ -57,3 +57,8 @@ dialog.vid{width:min(420px,94vw);height:auto;max-height:96vh;background:#000;col
 .xt button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
 @media(min-width:900px){#agents .rules h4{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:600}}
 @media(max-width:899px){#agents .rules{gap:20px}#agents .rules p{margin-top:4px}}
+
+/* the safety line, and the golf market */
+.safe{margin:clamp(28px,3vw,44px) 0 0!important;font-size:clamp(19px,1.7vw,25px);line-height:1.35;letter-spacing:-.015em;font-weight:600;max-width:46em}
+.mc{border:1px solid currentColor;padding:20px;margin:24px 0 0;max-width:560px}.mc p{margin:0!important}.mc .mq{font-size:20px!important;font-weight:600;line-height:1.25!important;letter-spacing:-.02em}.mc .mk+p{font-size:17px!important;line-height:1.4!important;letter-spacing:0!important;font-weight:400!important;min-height:4.2em}.mc .mk+p b{font-weight:600}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.mk button{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 18px;border:1px solid currentColor;font-size:18px;font-weight:600;transition:background .2s,color .2s}.mk b{font-weight:600;font-size:24px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.mk [aria-pressed=true]{background:var(--mb,#000);color:var(--mf,#fff)}.k .mk{--mb:#fff;--mf:#000}
