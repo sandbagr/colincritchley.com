@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://colincritchley.com/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="extras.css?v=1231a">
+<link rel="stylesheet" href="extras.css?v=1231c">
 <style>
 @font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Geist;src:url(geist-i.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
@@ -29,7 +29,7 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}img{disp
 </style></head><body>
 
 <style>
-nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;gap:26px;align-items:center;height:60px;padding:0 max(5vw,20px);background:rgba(0,0,0,.97);color:#fff;font-size:15px;font-weight:500}nav a.on{text-decoration:underline}nav #menu{display:none;min-height:44px;font-weight:600}nav div{display:flex;gap:26px}nav a{text-decoration:none;text-underline-offset:6px;min-height:44px;display:flex;align-items:center}nav>a{margin-right:auto;font-weight:600}nav a:hover{text-decoration:underline}
+nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;gap:26px;align-items:center;height:60px;padding:0 max(5vw,20px);background:#000;color:#fff;font-size:15px;font-weight:500}nav a.on{text-decoration:underline}nav #menu{display:none;min-height:44px;font-weight:600}nav div{display:flex;gap:26px}nav a{text-decoration:none;text-underline-offset:6px;min-height:44px;display:flex;align-items:center}nav>a{margin-right:auto;font-weight:600}nav a:hover{text-decoration:underline}
 #story{position:relative;background:#000;color:#fff}#stage{background:#000;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%}
 #lab{position:absolute;inset:0;pointer-events:none;font-size:14px;color:#bbb}#lab span{background:#000;padding:1px 5px;position:absolute;transform:translate(-50%,-50%);white-space:nowrap;opacity:0;transition:opacity .35s}#lab span.on{opacity:1}
 .steps{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}.steps a,.steps button{pointer-events:auto}
@@ -43,7 +43,7 @@ nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;gap:26px;align-items:c
 @media(max-width:900px){.step h2{font-size:29px}.step h1{font-size:48px}.step p{font-size:16px;line-height:1.4;margin-top:10px}.step .see{margin-top:12px}.step .links{margin-top:4px}}
 .pill{border:1px solid #fff;background:#fff;color:#000;padding:0 20px;min-height:48px!important;text-decoration:none!important;font-weight:600!important}.pill.alt{background:#000;color:#fff}.pill:hover{background:#000;color:#fff}.pill.alt:hover{background:#fff;color:#000}.step .links{gap:10px;margin-top:20px}#rail button{position:relative;font-size:15px;color:#bbb;border-top:0;padding:10px 22px 0 0;min-width:112px;text-align:left}#rail button::before,#rail button::after{content:"";position:absolute;left:0;right:10px;top:0;height:3px;background:#444}#rail button::after{background:#fff;transform-origin:left;transform:scaleX(var(--p,0))}#rail{gap:0}
 </style>
-<nav aria-label="Main" id="nav"><a href="#story">Colin Critchley</a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="#agents">Work</a><a href="#approach">Approach</a><a href="#life">About</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Main" id="nav"><a href="#story">Colin Critchley</a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="#agents">AI agents</a><a href="#sandbagr">SANDBAGR</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#life">About</a><a href="#ideas">Reading</a><a href="#writing">Writing</a><a href="#contact">Contact</a></div></nav>
 <header id="story"><div id="stage"><canvas id="gl" role="img" aria-label="Portrait of Colin Critchley drawn in dots, which rearrange as you scroll"></canvas><div id="lab"></div><div id="rail" role="group" aria-label="Chapters"><button>Me</button><button>My agents</button><button>My golf app</button><button>How AI works</button><button>Broadway</button></div></div>
 <div class="steps">
 <section class="step"><div><h1>Colin Critchley</h1><p>I turn complex work into clear workflows, then build the AI agents that run them, with a human in the loop.</p></div></section>
@@ -169,7 +169,7 @@ dialog{width:min(960px,96vw);height:94vh;max-width:none;max-height:none;padding:
 </div></section>
 
 </main>
-<footer class="band dark" id="contact"><div class="in"><h2>Let’s talk.</h2><div class="links"><a href="mailto:ccritch123@gmail.com">ccritch123@gmail.com</a><a href="https://www.linkedin.com/in/colin-critchley">LinkedIn</a></div><nav class="fnav" aria-label="Footer"><div><h3 class="fh">On this site</h3><ul><li><a href="#agents">My AI agents</a></li><li><a href="#sandbagr">SANDBAGR</a></li><li><a href="#projects">Projects</a></li><li><a href="#approach">My approach</a></li><li><a href="#life">About me</a></li><li><a href="#ideas">Reading list</a></li><li><a href="#writing">Writing</a></li></ul></div><div><h3 class="fh">SANDBAGR</h3><ul><li><a href="https://apps.apple.com/us/app/sandbagr/id6769903712">App Store</a></li><li><a href="https://sandbagrapp.com">sandbagrapp.com</a></li></ul></div><div><h3 class="fh">Contact</h3><ul><li><a href="mailto:ccritch123@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/colin-critchley">LinkedIn</a></li></ul></div></nav><a class="ftop" href="#story">Back to top</a></div></footer>
+<footer class="band dark" id="contact"><div class="in"><h2>Let’s talk.</h2><div class="links"><a href="mailto:ccritch123@gmail.com">ccritch123@gmail.com</a><a href="https://www.linkedin.com/in/colin-critchley">LinkedIn</a></div><nav class="fnav" aria-label="Footer"><ul><li><a href="#agents">My AI agents</a></li><li><a href="#sandbagr">SANDBAGR</a></li><li><a href="#projects">Projects</a></li><li><a href="#approach">My approach</a></li><li><a href="#life">About me</a></li><li><a href="#ideas">Reading list</a></li><li><a href="#writing">Writing</a></li><li><a href="#story">Back to top</a></li></ul></nav></div></footer>
 <template id="outline"><div class="doc"><h1>What the Builders Are Telling Us</h1>
 <p class="osub">A public toolkit for understanding AI</p>
 <p class="ometa">Colin Critchley, December 2026<br>This is the outline. I’m still writing the full paper.</p>
@@ -202,5 +202,5 @@ dialog{width:min(960px,96vw);height:94vh;max-width:none;max-height:none;padding:
 <p>Dario Amodei’s essays on open-weights models and pacing the frontier. Jakub Pachocki’s “An Alien Mind.” Geoffrey Hinton on <i>StarTalk</i>. Noam Brown with Dwarkesh Patel. Jensen Huang on CNBC. Daniel Selsam’s statement on AI risk. Daniel Kokotajlo’s Senate testimony. “Chain of Thought Monitorability,” by Tomek Korbak, Mikita Balesni and others.</p>
 </div></template>
 <dialog id="doc" aria-labelledby="dt"><header><span id="dt"></span><button id="close">Close</button></header><div id="pages"></div></dialog>
-<script src="portrait.js?v=1231a"></script><script src="points.js?v=1231a"></script><script src="extras.js?v=1231a" defer></script><script src="page.js?v=1231a"></script><script>// Land in the right place even if the page changes height while it loads
+<script src="portrait.js?v=1231c"></script><script src="points.js?v=1231c"></script><script src="extras.js?v=1231c" defer></script><script src="page.js?v=1231c"></script><script>// Land in the right place even if the page changes height while it loads
 {const h=location.hash,e=h&&document.getElementById(h.slice(1));if(e){let on=true;const off=()=>{on=false},to=()=>{if(on)e.scrollIntoView({behavior:"instant"})};["wheel","touchstart","keydown","pointerdown"].forEach(k=>addEventListener(k,off,{once:true,passive:true}));const o=new ResizeObserver(to);o.observe(document.body);addEventListener("load",to);setTimeout(()=>{to();off();o.disconnect()},2500)}}</script></body></html>
