@@ -14,12 +14,12 @@ for(let i=0;i<N;i++){if(i<2000)put(1,i,disc(0,0,.19));else if(i<8600){gid[i]=i%1
 lab(1,0,-.27,'Orchestrator');AG.forEach((a,k)=>lab(1,...ring(k),a[0],k));
 // 2: real output of the pricing engine: 10,000 rounds, Dan Foster (test golfer), Pebble Beach
 const H=window.ROUNDS={77:6,78:3,79:13,80:18,81:42,82:77,83:139,84:248,85:353,86:482,87:597,88:809,89:938,90:981,91:974,92:951,93:814,94:736,95:539,96:382,97:320,98:185,99:127,100:94,101:63,102:41,103:32,104:18,105:4,106:5,107:2,109:4,110:1,111:1,112:1};
-const small=document.querySelectorAll('.step').length===4,AW=small?.93:.42,AH=small?.877:.913,UP=small?.06:0; // half width and height of the app screen
+const small=document.querySelectorAll('.step').length===4,AW=small?.42:.42,AH=small?.913:.913,UP=small?0:0; // half width and height of the app screen
 // the golf chapter: dots gather into a phone, then the real app lights up inside it
-{const w=AW+.035,h=AH+.035,r=small?.13:.12,a=w-r,b=h-r,q=Math.PI*r/2,L=[2*a,q,2*b,q,2*a,q,2*b,q],T=L.reduce((x,y)=>x+y,0),C=[[a,b,Math.PI/2],[a,-b,0],[-a,-b,-Math.PI/2],[-a,b,Math.PI]];
+{const w=AW+.035,h=AH+.035,r=small?.12:.12,a=w-r,b=h-r,q=Math.PI*r/2,L=[2*a,q,2*b,q,2*a,q,2*b,q],T=L.reduce((x,y)=>x+y,0),C=[[a,b,Math.PI/2],[a,-b,0],[-a,-b,-Math.PI/2],[-a,b,Math.PI]];
 const at=(d,o)=>{let k=0;while(d>L[k]){d-=L[k];k++}const s=k>>1;if(k&1){const[X,Y,t]=C[s],an=t-d/r;return[X+Math.cos(an)*(r+o),Y+Math.sin(an)*(r+o)]}return s===0?[-a+d,h+o]:s===1?[w+o,b-d]:s===2?[a-d,-h-o]:[-w-o,-b+d]};
 for(let i=0;i<N;i++){const f=R(),o=i<6800?f*.03:.03+f*f*f*(small?.09:.34);const e=at(R()*T*.9999,o);put(2,i,[e[0],e[1]+UP])}}
-labels.push({s:2,x:0,y:UP,t:'',img:small?'img/bets.webp':'img/sb3.webp'});if(!small){lab(2,.78,-.2,'Bets on this hole');lab(2,.8,-.74,'Who’s up, who’s down')}
+labels.push({s:2,x:0,y:UP,t:'',img:small?'img/sb1.webp':'img/sb3.webp'});if(!small){lab(2,.78,-.2,'Bets on this hole');lab(2,.8,-.74,'Who’s up, who’s down')}
 // 3: tokens and layers; links only ever look back
 {const C=9,L=7,X=c=>-.92+c*1.84/(C-1),Y=l=>-.7+l*1.5/(L-1),links=[];for(let l=0;l<L-1;l++)for(let c=0;c<C;c++)for(let n=0;n<(c?2:1);n++)links.push([n?Math.floor(R()*c):c,c,l]);
 for(let i=0;i<N;i++){if(i<4200)put(3,i,disc(X(i%C),Y(Math.floor(i/C)%L),.03));else{const[a,b,l]=links[i%links.length],f=R(),e=f*f*(3-2*f);put(3,i,[X(a)+(X(b)-X(a))*e,Y(l)+(Y(l+1)-Y(l))*f])}}
@@ -32,7 +32,7 @@ for(let s=1;s<5;s++)for(let i=N-1;i>0;i--){const j=Math.floor(R()*(i+1));for(let
 const ex=new Float32Array(M);for(let i=N;i<M;i++){ex[i]=1;for(let s=1;s<5;s++)for(let k=0;k<2;k++)S[s][2*i+k]=S[s][2*(i%N)+k]}
 const rnd=new Float32Array(M).map(R),cv=$('gl'),gl=cv.getContext('webgl',{alpha:false,antialias:false});
 const four=document.querySelectorAll('.step').length===4,LS=four?3:4;if(four){S[3]=S[4];for(let i=labels.length;i--;){if(labels[i].s===3)labels.splice(i,1);else if(labels[i].s===4)labels[i].s=3}}
-const box=$('lab');for(const l of labels){l.e=document.createElement(l.k>=0?'button':'span');l.e.textContent=l.t;if(l.img){l.e.className='appx';l.e.innerHTML=`<img src="${l.img}" alt="${small?'Three live bets in SANDBAGR, such as: Smitty gets up and down, for 50 dollars':'SANDBAGR on hole 2, with three live bets and the standings'}">`}box.append(l.e);if(l.k>=0){const go=()=>{hi=l.k;tell()};l.e.addEventListener('click',go);l.e.addEventListener('pointerenter',go)}}
+const box=$('lab');for(const l of labels){l.e=document.createElement(l.k>=0?'button':'span');l.e.textContent=l.t;if(l.img){l.e.className='appx';l.e.innerHTML=`<img src="${l.img}" alt="${small?'SANDBAGR home screen: Play now. Or later. Start a round':'SANDBAGR on hole 2, with three live bets and the standings'}">`}box.append(l.e);if(l.k>=0){const go=()=>{hi=l.k;tell()};l.e.addEventListener('click',go);l.e.addEventListener('pointerenter',go)}}
 const tell=()=>{const p=$('ag');p.textContent='';const b=document.createElement('b');b.textContent=hi<0?'':'The '+AG[hi][0].toLowerCase()+' agent ';p.append(b,hi<0?(innerWidth<900?'Tap':'Click')+' an agent to see its job.':AG[hi][1]);labels.forEach(l=>{if(l.k>=0)l.e.setAttribute('aria-pressed',l.k===hi)})};tell();
 let W=1,Ht=1,sx=1,cx=0,cy=0,narrow=false;const dpr=Math.min(devicePixelRatio||1,2);
 const pin=parseFloat(getComputedStyle($("stage")).top)||0,steps=[...document.querySelectorAll('.step')];

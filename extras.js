@@ -80,3 +80,10 @@ const set=(v,me)=>{hid=v;if(me){auto=false;clearInterval(tm)}[...Q('tb').childre
 const one=()=>{const a=fit(c);if(!a)return;const[g,w,h]=a;if(w!==W)make(w,h);const r=c._r*2,t=performance.now()/1000;for(const[x,y,X,Y,z]of D){let e=Math.max(0,Math.min(1,u*1.5-z*.5));e=e*e*(3-2*e);g.globalAlpha=1-.45*e;g.fillRect(x+(X-x)*e+e*3*Math.sin(t+z*40),y+(Y-y)*e+e*3*Math.cos(t+z*60),r,r)}};
 const fr=()=>{if(!on)return;u+=(hid-u)*.045;one();requestAnimationFrame(fr)};document.fonts.ready.then(()=>{W=0;one()});new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on&&!still){on=true;requestAnimationFrame(fr);clearInterval(tm);if(auto)tm=setInterval(()=>set(hid?0:1),4200)}else if(!v){on=false;clearInterval(tm)}},{threshold:.2}).observe(c);new ResizeObserver(one).observe(c);Q('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set([...Q('tb').children].indexOf(b),true)});set(0)}
 })();
+
+// Back closes whatever is open: a popup, the video or the phone menu
+{const at=()=>!!(history.state&&history.state.pop),any=()=>!!document.querySelector('dialog[open]')||!!(document.getElementById('mm')&&!document.getElementById('mm').hidden);let pend=false,skip=false;
+window.popOpen=()=>{if(!at()&&!pend)history.pushState({pop:1},'')};window.popShut=()=>{if(at()&&!skip&&!pend){pend=true;history.back()}};
+document.querySelectorAll('dialog').forEach(d=>{const s=d.showModal.bind(d);d.showModal=()=>{if(!d.open){s();popOpen()}};d.addEventListener('close',()=>{if(!any())popShut()})});
+addEventListener('popstate',()=>{const mine=pend;pend=false;if(at())return;if(mine){if(any())popOpen();return}if(!any())return;skip=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(window.menuShut)menuShut();setTimeout(()=>skip=false,80)});
+if(at())history.replaceState(null,'')}
