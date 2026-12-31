@@ -75,3 +75,10 @@ dialog.vid{width:min(420px,94vw);height:auto;max-height:96vh;background:#000;col
 .fs .in>p{margin-top:0}.fs .in>p+p{margin-top:.9em}#life .more{border-color:var(--rule);margin-top:14px}#life .more>summary{font-size:17px}#life .more li{padding:14px 0;border-top:1px solid var(--rule)}#life .more li p{margin-top:4px}
 #ideas{margin-top:12px}.papers{margin-top:22px;gap:28px}.papers .serif{font-size:26px}.sec{padding:56px 0}
 }
+
+/* phone: more room between the words and the bars */
+@media(max-width:899px) and (orientation:portrait){
+.step>div{padding-bottom:88px}#rail button{padding-top:14px}
+.ap1{margin-top:38px}.ap1 .as b{padding-top:14px}.ag1 .fl{row-gap:18px}.ag1 .fl .fw{padding-top:14px!important}.links+.fs,.btns+.fs{margin-top:44px}.note+.fs{margin-top:36px}
+}
+@media(max-width:899px) and (orientation:portrait) and (min-height:640px){.step>div{padding-bottom:104px}}
