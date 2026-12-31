@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://colincritchley.com/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="extras.css?v=1231o">
+<link rel="stylesheet" href="extras.css?v=1231p">
 <style>
 @font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Geist;src:url(geist-i.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
@@ -43,7 +43,7 @@ nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;gap:26px;align-items:c
 @media(max-width:900px){.step h2{font-size:29px}.step h1{font-size:48px}.step p{font-size:16px;line-height:1.4;margin-top:10px}.step .see{margin-top:12px}.step .links{margin-top:4px}}
 .pill{border:1px solid #fff;background:#fff;color:#000;padding:0 20px;min-height:48px!important;text-decoration:none!important;font-weight:600!important}.pill.alt{background:#000;color:#fff}.pill:hover{background:#000;color:#fff}.pill.alt:hover{background:#fff;color:#000}.step .links{gap:10px;margin-top:20px}#rail button{position:relative;font-size:15px;color:#bbb;border-top:0;padding:10px 22px 0 0;min-width:112px;text-align:left}#rail button::before,#rail button::after{content:"";position:absolute;left:0;right:10px;top:0;height:3px;background:#444}#rail button::after{background:#fff;transform-origin:left;transform:scaleX(var(--p,0))}#rail{gap:0}
 </style>
-<nav aria-label="Main" id="nav"><a href="#story">Colin Critchley</a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="#agents">AI agents</a><a href="#sandbagr">SANDBAGR</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#life">About</a><a href="#ideas">Reading</a><a href="#writing">Writing</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Main" id="nav"><a href="#story">Colin Critchley</a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="#agents">AI agents</a><a href="#sandbagr">SANDBAGR</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#life">About</a><a href="#ideas">Reading</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a class="ct" href="mailto:ccritch123@gmail.com">Email</a><a href="https://www.linkedin.com/in/colin-critchley" target="_blank" rel="noopener">LinkedIn</a></div></nav>
 <header id="story"><div id="stage"><canvas id="gl" role="img" aria-label="Portrait of Colin Critchley drawn in dots, which rearrange as you scroll"></canvas><div id="lab"></div><div id="rail" role="group" aria-label="Chapters"><button>Me</button><button>My agents</button><button>My golf app</button><button>How AI works</button><button>Broadway</button></div></div>
 <div class="steps">
 <section class="step"><div><h1>Colin Critchley</h1><p>I turn complex work into clear workflows, then build the AI agents that run them, with a human in the loop.</p></div></section>
@@ -201,5 +201,5 @@ dialog{width:min(960px,96vw);height:94vh;max-width:none;max-height:none;padding:
 <p>Dario Amodei’s essays on open-weights models and pacing the frontier. Jakub Pachocki’s “An Alien Mind.” Geoffrey Hinton on <i>StarTalk</i>. Noam Brown with Dwarkesh Patel. Jensen Huang on CNBC. Daniel Selsam’s statement on AI risk. Daniel Kokotajlo’s Senate testimony. “Chain of Thought Monitorability,” by Tomek Korbak, Mikita Balesni and others.</p>
 </div></template>
 <dialog id="doc" aria-labelledby="dt"><header><span id="dt"></span><button id="close">Close</button></header><div id="pages"></div></dialog>
-<script src="portrait.js?v=1231o"></script><script src="points.js?v=1231o"></script><script src="extras.js?v=1231o" defer></script><script src="page.js?v=1231o"></script><script>// Land in the right place even if the page changes height while it loads
+<script src="portrait.js?v=1231p"></script><script src="points.js?v=1231p"></script><script src="extras.js?v=1231p" defer></script><script src="page.js?v=1231p"></script><script>// Land in the right place even if the page changes height while it loads
 {const h=location.hash,e=h&&document.getElementById(h.slice(1));if(e){let on=true;const off=()=>{on=false},to=()=>{if(on)e.scrollIntoView({behavior:"instant"})};["wheel","touchstart","keydown","pointerdown"].forEach(k=>addEventListener(k,off,{once:true,passive:true}));const o=new ResizeObserver(to);o.observe(document.body);addEventListener("load",to);setTimeout(()=>{to();off();o.disconnect()},2500)}}</script></body></html>
