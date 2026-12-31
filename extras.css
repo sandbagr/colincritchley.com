@@ -82,3 +82,10 @@ dialog.vid{width:min(420px,94vw);height:auto;max-height:96vh;background:#000;col
 .ap1{margin-top:38px}.ap1 .as b{padding-top:14px}.ag1 .fl{row-gap:18px}.ag1 .fl .fw{padding-top:14px!important}.links+.fs,.btns+.fs{margin-top:44px}.note+.fs{margin-top:36px}
 }
 @media(max-width:899px) and (orientation:portrait) and (min-height:640px){.step>div{padding-bottom:104px}}
+
+/* computer: lists that open */
+@media(min-width:900px){
+.open1{border-top:1px solid currentColor;border-bottom:1px solid currentColor;margin-top:clamp(40px,5vw,72px)}.open1>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.2}.open1>summary::-webkit-details-marker{display:none}.open1 small{display:block;font-size:16px;font-weight:400;letter-spacing:0;color:var(--g1);margin-top:4px}.open1>summary::after{content:"+";font-weight:400;font-size:32px;line-height:1}.open1[open]>summary::after{content:"\2212"}.open1>summary:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.open1 .learn ul{margin-top:0;border-bottom:0}
+.dayl{list-style:none;margin:0;padding:8px 0 24px;columns:3;column-gap:clamp(28px,4vw,64px)}.dayl li{break-inside:avoid;display:grid;grid-template-columns:5.2em minmax(0,1fr);padding:0 0 18px;line-height:1.35}.dayl time{color:var(--g1);font-variant-numeric:tabular-nums}.dayl b{display:block;font-weight:600}.dayl span{color:var(--g1);font-size:16px}
+.x .began{margin-top:16px;font-size:17px;line-height:1.5}.idx a{padding:20px 0!important}.idx a:hover{padding-inline:20px!important}
+}
