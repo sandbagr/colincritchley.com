@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://colincritchley.com/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="extras.css?v=1231n">
+<link rel="stylesheet" href="extras.css?v=1231o">
 <style>
 @font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Geist;src:url(geist-i.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
@@ -80,7 +80,6 @@ nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;gap:26px;align-items:c
 </style>
 <section class="band dark" id="agents"><div class="in"><div class="head"><h2>My AI agents</h2><p class="sub">I built an AI system that helps run my day. Each of its eleven agents watches one part of my life, and an orchestrator picks what’s worth my time. Pick an example and watch.</p></div>
 <div class="x"><div class="xt" id="xt" role="group" aria-label="Choose an example"></div><div class="fl" id="fl"><canvas aria-hidden="true"></canvas><div class="fa"></div><div class="fo">Orchestrator</div><div class="fr"><h4 id="fh"></h4><ul id="fli"></ul><p class="ask" id="fask" role="status"></p><div class="fg" id="fgo" hidden><button class="btn" id="fy">Approve</button><button class="btn alt" id="fn">Send back</button></div><div class="fg" id="fag" hidden><button class="btn">Show the next one</button></div></div></div><p class="fw" id="fw" aria-live="polite"></p><p class="note" style="margin-top:10px">Example runs with made-up details. This is how the real system works.</p></div>
-<p class="safe">They never move money, touch passwords or permanently delete anything. Nothing goes out in my name without my yes.</p>
 <details class="open1"><summary><span>A typical weekday<small>Fifteen jobs, from 5:35 AM to 9:47 PM</small></span></summary><ol class="dayl" id="dayl"></ol></details>
 </div></section>
 
@@ -202,5 +201,5 @@ dialog{width:min(960px,96vw);height:94vh;max-width:none;max-height:none;padding:
 <p>Dario Amodei’s essays on open-weights models and pacing the frontier. Jakub Pachocki’s “An Alien Mind.” Geoffrey Hinton on <i>StarTalk</i>. Noam Brown with Dwarkesh Patel. Jensen Huang on CNBC. Daniel Selsam’s statement on AI risk. Daniel Kokotajlo’s Senate testimony. “Chain of Thought Monitorability,” by Tomek Korbak, Mikita Balesni and others.</p>
 </div></template>
 <dialog id="doc" aria-labelledby="dt"><header><span id="dt"></span><button id="close">Close</button></header><div id="pages"></div></dialog>
-<script src="portrait.js?v=1231n"></script><script src="points.js?v=1231n"></script><script src="extras.js?v=1231n" defer></script><script src="page.js?v=1231n"></script><script>// Land in the right place even if the page changes height while it loads
+<script src="portrait.js?v=1231o"></script><script src="points.js?v=1231o"></script><script src="extras.js?v=1231o" defer></script><script src="page.js?v=1231o"></script><script>// Land in the right place even if the page changes height while it loads
 {const h=location.hash,e=h&&document.getElementById(h.slice(1));if(e){let on=true;const off=()=>{on=false},to=()=>{if(on)e.scrollIntoView({behavior:"instant"})};["wheel","touchstart","keydown","pointerdown"].forEach(k=>addEventListener(k,off,{once:true,passive:true}));const o=new ResizeObserver(to);o.observe(document.body);addEventListener("load",to);setTimeout(()=>{to();off();o.disconnect()},2500)}}</script></body></html>
