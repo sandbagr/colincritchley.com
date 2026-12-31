@@ -29,16 +29,8 @@ sized($('fly'),(g,w,h)=>{const half=w/2-14,s=Math.min(half/10,23);g.strokeStyle=
 // Sorting work
 {const c=$('sort'),D=Array.from({length:900},(_,i)=>{const a=disc(.5,.5,.44),r=i%5<3,b=disc(r?.25:.75,.5,r?.4:.34);return[a,b,r,R()]});const paint=u=>{const a=fit(c);if(!a)return;const[g,w,h]=a,k=Math.min(w*.52,h);g.fillStyle=g.strokeStyle='#fff';for(const[p,q,r,z]of D){let e=Math.max(0,Math.min(1,u*1.6-z*.6));e=e*e*(3-2*e);const px=w/2+(p[0]-.5)*k*1.6,py=h/2+(p[1]-.5)*h,qx=w*(r?.25:.75)+(q[0]-(r?.25:.75))*k,qy=h/2+(q[1]-.5)*k;const x=px+(qx-px)*e,y=py+(qy-py)*e;r?g.fillRect(x-1.2,y-1.2,2.4,2.4):(g.beginPath(),g.arc(x,y,2,0,TAU),g.lineWidth=.9,g.stroke())}};let u=still?1:0;new ResizeObserver(()=>paint(u)).observe(c);if(!still)once(c,()=>{const t0=performance.now()+500,f=t=>{u=Math.max(0,Math.min(1,(t-t0)/2200));paint(u);if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)},.6)}
 
-// Theater
-sized($('house'),(g,w,h)=>{const cx=w/2,cy=h*.93,m=Math.min(w/2,h*1.02)*.98;g.fillStyle='#fff';const rows=small?26:36;for(let r=0;r<rows;r++){if(r>=rows*.66&&r<rows*.75)continue;const q=m*(.26+.7*r/rows),n=Math.round(q*2.5/(small?4.6:5.6));for(let i=0;i<=n;i++){const v=i/n*2-1;if(Math.abs(Math.abs(v)-.36)<.028)continue;const a=-Math.PI/2+v*1.22;g.beginPath();g.arc(cx+Math.cos(a)*q,cy+Math.sin(a)*q,small?1.1:1.5,0,TAU);g.fill()}}g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(cx-m*.24,h*.985);g.lineTo(cx-m*.17,h*.8);g.lineTo(cx+m*.17,h*.8);g.lineTo(cx+m*.24,h*.985);g.closePath();g.fillStyle='#000';g.fill();g.stroke()});
-
-// Memory: 2 x 32 layers x 8 heads x 128 x 2 bytes per token
-
 // Documents
 {const D={paper:['Roger Scruton’s On Human Nature, 2021',Array.from({length:11},(_,i)=>`img/paper-${String(i+1).padStart(2,'0')}.webp`)],caddy:['Caddy.AI, from the 2025 pitch',['img/caddy.webp']],outline:['What the Builders Are Telling Us, outline',[]],guardian:['Guardian AI, selected slides',[3,4,7].map(i=>`img/guardian-${i}.webp`)]},d=$('doc');document.querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>{const[t,p]=D[b.dataset.doc];$('dt').textContent=t;$('pages').innerHTML=p.map((s,i)=>`<img src="${s}" alt="Page ${i+1} of ${p.length}">`).join('');if(b.dataset.doc==='outline')$('pages').append($('outline').content.cloneNode(true));d.showModal();document.documentElement.style.overflow='hidden';d.scrollTop=0}));d.addEventListener('close',()=>{document.documentElement.style.overflow=''});$('close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})}
-
-// Three layers
-{const B=document.querySelectorAll('[data-l]'),L=l=>B.forEach(b=>b.classList.toggle('on',b.dataset.l===l));B.forEach(b=>b.addEventListener('click',()=>L(b.dataset.l)));L('0')}
 
 // The menu follows along, folds redraw when opened, and links land in the right place
 {document.querySelectorAll('[data-o]').forEach(d=>d.open=true);const bar=$('bar').firstElementChild,A=[...bar.children],T=A.map(a=>document.querySelector(a.hash));let was=-2,tick=0;
@@ -46,3 +38,5 @@ const mark=()=>{tick=0;let k=-1;T.forEach((t,i)=>{if(t.getBoundingClientRect().t
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(mark)},{passive:true});addEventListener('resize',mark);mark();
 document.querySelectorAll('.fold').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)dispatchEvent(new Event('resize'))}));
 const h=location.hash.slice(1),e=h&&document.getElementById(h);if(e){for(let d=e.closest('details');d;d=d.parentElement.closest('details'))d.open=true;let on=true;const off=()=>{on=false},to=()=>{if(on)e.scrollIntoView({behavior:'instant'})};['wheel','touchstart','keydown','pointerdown'].forEach(k=>addEventListener(k,off,{once:true,passive:true}));const o=new ResizeObserver(to);o.observe(document.body);addEventListener('load',to);setTimeout(()=>{to();off();o.disconnect()},2500)}}
+// A link to something folded opens it first
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),t=a&&document.querySelector(a.hash);if(t&&t.matches('details'))t.open=true});
