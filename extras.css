@@ -89,3 +89,7 @@ dialog.vid{width:min(420px,94vw);height:auto;max-height:96vh;background:#000;col
 .dayl{list-style:none;margin:0;padding:8px 0 24px;columns:3;column-gap:clamp(28px,4vw,64px)}.dayl li{break-inside:avoid;display:grid;grid-template-columns:5.2em minmax(0,1fr);padding:0 0 18px;line-height:1.35}.dayl time{color:var(--g1);font-variant-numeric:tabular-nums}.dayl b{display:block;font-weight:600}.dayl span{color:var(--g1);font-size:16px}
 .x .began{margin-top:16px;font-size:17px;line-height:1.5}.idx a{padding:20px 0!important}.idx a:hover{padding-inline:20px!important}
 }
+
+/* the golf app in the opening */
+#lab .appx{padding:0!important;line-height:0;overflow:hidden;border-radius:26px;transition:opacity .6s!important}#lab .appx img{width:100%;height:auto;display:block}
+@media(max-width:899px){#lab .appx{border-radius:15px}}

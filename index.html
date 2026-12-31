@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://colincritchley.com/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="extras.css?v=1230c">
+<link rel="stylesheet" href="extras.css?v=1230d">
 <style>
 @font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Geist;src:url(geist-i.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
@@ -48,7 +48,7 @@ nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;gap:26px;align-items:c
 <div class="steps">
 <section class="step"><div><h1>Colin Critchley</h1><p>I turn complex work into clear workflows, then build the AI agents that run them, with a human in the loop.</p></div></section>
 <section class="step"><div><h2>30+ AI workflows run my day. I&nbsp;make&nbsp;the&nbsp;calls.</h2><p>I designed the system on Claude and use it every day. Eleven specialist agents check 200+ sources, one orchestrator decides what reaches me, and the system tests itself every hour.</p><p class="see" id="ag" aria-live="polite"></p><div class="links"><a class="pill" href="#agents">Try the system</a></div></div></section>
-<section class="step"><div><h2>SANDBAGR, my golf app</h2><p>A live betting game for golfers. I founded it, led three developers and took it to the App Store. Next, I built an engine with Claude that sets the odds.</p><p class="see">Each dot is one simulated round at Pebble Beach. The taller the column, the likelier the score.</p><div class="links"><a class="pill" href="https://sandbagrapp.com">Visit sandbagrapp.com</a><a class="pill alt" href="#sandbagr">See how it works</a></div></div></section>
+<section class="step"><div><h2>SANDBAGR: bet your friends, hole by hole</h2><p>My golf app. On each hole, you and your friends bet on things like who makes birdie or hits the green. It keeps a live score and works out who owes whom.</p><p>I founded it, led three developers and took it to the App Store.</p><div class="links"><a class="pill" href="#sandbagr">See how it works</a><a class="pill alt" href="https://apps.apple.com/us/app/sandbagr/id6769903712">View on the App Store</a></div></div></section>
 <section class="step"><div><h2>How AI works: one word at a time</h2><p>I took AI classes at UVA and have kept studying on my own, because knowing how a model works changes how I build with it.</p><p class="see">A simplified look inside a language model. Each word builds its meaning from the words before it.</p><div class="links"><a class="pill" href="#ideas">See my classes and reading</a></div></div></section>
 <section class="step"><div><h2>Before AI: Broadway</h2><p>I was on Broadway by age ten, in <i>Waiting for Godot</i> with Ian McKellen and Patrick Stewart, and in <i>Kinky Boots</i>. It’s where I learned to stay calm in front of a full house.</p><div class="links"><a class="pill" href="#acting">See the roles and reviews</a></div></div></section>
 </div></header>
@@ -60,7 +60,7 @@ nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;gap:26px;align-items:c
 </style>
 <section class="band" id="index"><div class="in"><h2 style="margin-bottom:clamp(32px,5vw,64px)">What’s here</h2><div class="idx">
 <a href="#agents"><b>My AI agents</b><span>The system that helps run my day: 30+ workflows, eleven agents and one orchestrator.</span><em>Try it</em></a>
-<a href="#sandbagr"><b>SANDBAGR</b><span>A golf betting game I founded, live on the App Store.</span><em>See the app</em></a>
+<a href="#sandbagr"><b>SANDBAGR</b><span>My golf app. You bet your friends on every hole, and it tracks who owes whom.</span><em>See the app</em></a>
 <a href="#projects"><b>Three more projects</b><span>An award-winning AI caddie, a model that spots late flights and a voice agent that answers scam calls.</span><em>Open them</em></a>
 <a href="#approach"><b>My approach</b><span>How I’d implement AI in any organization, in seven steps.</span><em>Read it</em></a>
 <a href="#life"><b>About me</b><span>From Broadway to AI, with what I study and write.</span><em>Look back</em></a>
@@ -204,5 +204,5 @@ dialog{width:min(960px,96vw);height:94vh;max-width:none;max-height:none;padding:
 <p>Dario Amodei’s essays on open-weights models and pacing the frontier. Jakub Pachocki’s “An Alien Mind.” Geoffrey Hinton on <i>StarTalk</i>. Noam Brown with Dwarkesh Patel. Jensen Huang on CNBC. Daniel Selsam’s statement on AI risk. Daniel Kokotajlo’s Senate testimony. “Chain of Thought Monitorability,” by Tomek Korbak, Mikita Balesni and others.</p>
 </div></template>
 <dialog id="doc" aria-labelledby="dt"><header><span id="dt"></span><button id="close">Close</button></header><div id="pages"></div></dialog>
-<script src="portrait.js?v=1230c"></script><script src="points.js?v=1230c"></script><script src="extras.js?v=1230c" defer></script><script src="page.js?v=1230c"></script><script>// Land in the right place even if the page changes height while it loads
+<script src="portrait.js?v=1230d"></script><script src="points.js?v=1230d"></script><script src="extras.js?v=1230d" defer></script><script src="page.js?v=1230d"></script><script>// Land in the right place even if the page changes height while it loads
 {const h=location.hash,e=h&&document.getElementById(h.slice(1));if(e){let on=true;const off=()=>{on=false},to=()=>{if(on)e.scrollIntoView({behavior:"instant"})};["wheel","touchstart","keydown","pointerdown"].forEach(k=>addEventListener(k,off,{once:true,passive:true}));const o=new ResizeObserver(to);o.observe(document.body);addEventListener("load",to);setTimeout(()=>{to();off();o.disconnect()},2500)}}</script></body></html>
