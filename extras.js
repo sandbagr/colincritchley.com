@@ -87,3 +87,9 @@ window.popOpen=()=>{if(!at()&&!pend)history.pushState({pop:1},'')};window.popShu
 document.querySelectorAll('dialog').forEach(d=>{const s=d.showModal.bind(d);d.showModal=()=>{if(!d.open){s();popOpen()}};d.addEventListener('close',()=>{if(!any())popShut()})});
 addEventListener('popstate',()=>{const mine=pend;pend=false;if(at())return;if(mine){if(any())popOpen();return}if(!any())return;skip=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(window.menuShut)menuShut();setTimeout(()=>skip=false,80)});
 if(at())history.replaceState(null,'')}
+
+// Drag a computer window past the phone width and the right version takes over, in the same section
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const q=matchMedia('(max-width:899px)'),onPhone=!!document.getElementById('bar'),X=['agents','sandbagr','projects','approach','life','writing',onPhone?'reading':'ideas','contact'].map(i=>document.getElementById(i)).filter(Boolean);let at=location.hash,rz=0,t=0;
+const here=()=>{let b=-1e9,h='';X.forEach(x=>{const y=x.getBoundingClientRect().top;if(y<innerHeight*.45&&y>b){b=y;h='#'+x.id}});return h};
+addEventListener('scroll',()=>{if(performance.now()-rz>600)at=here()},{passive:true});addEventListener('resize',()=>{rz=performance.now()});
+q.addEventListener('change',()=>{clearTimeout(t);t=setTimeout(()=>{if(q.matches!==onPhone)location.replace(q.matches?'phone.html'+(at==='#ideas'?'#reading':at):'index.html'+(at==='#reading'?'#ideas':at))},250)})}
