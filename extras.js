@@ -8,33 +8,33 @@ const TAP=phone?'Tap':'Click';if(phone)document.querySelectorAll('.x .do').forEa
 if(Q('fl')){
 const N=['Money','Investing','Career','Networking','Ventures','Technology','Research','Fitness','Food','Golf','Shopping'];
 // [agent, what it did, verdict, why, line for the result, agent it passes to]
-const ST=[{n:'While I’m asleep',q:'What do I need to know this morning?',d:1,h:'My 6:56 AM brief',ask:'The note to my mentor is written. Sending it needs a person.',yes:'Sent. The date is saved, so no agent brings it up again too soon.',no:'Not sent. It goes back to be rewritten.',end:'Eleven agents reported. Three things made the brief.',s:[
+const ST=[{n:'Scheduled overnight run',q:'What do I need to know this morning?',d:1,h:'My 6:56 AM brief',ask:'The note to my mentor is written. Sending it needs a person.',yes:'Sent. The date is saved, so no agent brings it up again too soon.',no:'Not sent. It goes back to be rewritten.',end:'Eleven agents reported. Three things made the brief.',s:[
 [5,'A major AI model came out overnight','keep','It passed this to the research agent, which found it affects my paper.','',6],
 [6,'That release changes a section of my paper','keep','Two agents flagged it, and the paper is on today’s list.','A new AI model changes a section of your paper.'],
 [4,'Nine startups raised money','cut','Cut. None of them change what I’d do today.'],
 [2,'One long article about my industry','cut','Held for the weekend. It’s worth reading, but it isn’t urgent.'],
-[1,'Nothing I own moved more than 3%','cut','Cut. No news is the right amount of news.'],
+[1,'Nothing I own moved more than 3%','cut','Cut. It’s below the 3% threshold.'],
 [0,'Eating out is close to this week’s limit','keep','It passed this to the food and shopping agents, and both changed their answers.','Eating out is near its limit, so tonight is dinner at home.',8],
 [8,'Dinner tonight, from what’s in the kitchen','keep','It fits the budget warning, so the two became one line.',''],
 [10,'A jacket I like is on sale','cut','Cut. The money agent said the budget is tight this week.'],
-[3,'It’s been two months since I wrote to a mentor','keep','People matter more than news, and the draft was ready.','It’s been two months since you wrote to your mentor. A note is ready.'],
+[3,'It’s been two months since I wrote to a mentor','keep','It crossed the two-month mark, and the draft was ready.','It’s been two months since you wrote to your mentor. A note is ready.'],
 [7,'There’s space in an evening class','cut','Held for the evening update, when I’ll know if I’m free.'],
 [9,'Rain all weekend','cut','Cut. There’s no round planned, so there’s nothing to change.']]},
-{n:'One sentence, everything adjusts',q:'I’m going to Chicago this weekend.',d:-1,h:'What changed',ask:'Two notes and one class change are ready. All three need a person.',yes:'Sent and booked. The trip is on the calendar, and every agent knows.',no:'Nothing sent. The plans stay as drafts.',end:'Six agents had something to do. Five stayed quiet.',s:[
+{n:'One update, shared across agents',q:'I’m going to Chicago this weekend.',d:-1,h:'What changed',ask:'Two notes and one class change are ready. All three need a person.',yes:'Sent and booked. The trip is on the calendar, and every agent knows.',no:'Nothing sent. The plans stay as drafts.',end:'Six agents acted on the update. Five had nothing to change.',s:[
 [0,'Sets aside a travel budget','keep','A trip changes the week’s spending, so this happens first.','The week’s budget now has room for a trip.',8],
 [8,'Cuts the grocery list to three days','keep','It heard about the trip from the money agent. No food goes to waste.','The grocery list covers three days, not seven.'],
 [7,'Finds a Thursday class to replace Saturday’s','keep','It can find the class. Changing a booking needs my yes.','A Thursday class could replace Saturday’s.'],
 [9,'Checks the forecast and two public courses','keep','It passed the forecast to the shopping agent.','Two courses are open Sunday, and it looks dry.',10],
 [10,'Makes a packing list from the forecast','keep','It used the golf agent’s forecast and didn’t look it up twice.',''],
 [3,'Finds two people I know there','keep','It drafts the notes. It never sends them.','Two people you know live there. Notes are ready.']]},
-{n:'Handed off from my phone',q:'Compare three golf data companies and draft an email to the best one.',d:-1,h:'The finished work',ask:'The email is written. Sending it needs a person.',yes:'Sent. The decision and the reasons are saved for next time.',no:'Not sent. The draft goes back with your notes.',end:'Five agents worked on it. Six weren’t needed.',s:[
+{n:'Delegated research task',q:'Compare three golf data companies and draft an email to the best one.',d:-1,h:'The finished work',ask:'The email is written. Sending it needs a person.',yes:'Sent. The decision and the reasons are saved for next time.',no:'Not sent. The draft goes back with your notes.',end:'Five agents worked on it. Six weren’t needed.',s:[
 [9,'Lists what a golf app really needs','keep','It sets the criteria first, so the comparison isn’t just marketing copy.','',6],
 [6,'Reads each company’s public documents','keep','Every claim gets a source. Anything it can’t find is marked “not found.”','A comparison table, with a source for every claim.'],
 [5,'Checks how each one would connect','keep','The cheapest option doesn’t help if it takes months to set up.','One company is the easiest to connect.'],
 [0,'Works out what each costs in a year','keep','It compares the full year, not the starting price.','A year of costs, side by side.'],
 [4,'Checks that each company is healthy','keep','A supplier that might close is a risk, so it’s in the recommendation.','One recommendation, and what could go wrong with it.']]}];
 const ring=!!Q('xq'),root=Q('fl'),box=root.querySelector('.fa'),orb=root.querySelector('.fo'),cv=root.querySelector('canvas'),list=Q('fli'),ask=Q('fask'),tabs=Q('xt');
-box.innerHTML=N.map((n,i)=>`<button data-i="${i}"><b>${n}</b><span></span></button>`).join('');tabs.innerHTML=ST.map((s,i)=>`<button data-i="${i}"><b>${Q('xq')?['Overnight','A trip','A request'][i]:s.n}</b><span>“${s.q}”</span></button>`).join('');
+box.innerHTML=N.map((n,i)=>`<button data-i="${i}"><b>${n}</b><span></span></button>`).join('');tabs.innerHTML=ST.map((s,i)=>`<button data-i="${i}"><b>${Q('xq')?['Scheduled','Update','Research'][i]:s.n}</b><span>“${s.q}”</span></button>`).join('');
 if(phone||ring)root.insertBefore(Q('fw'),root.querySelector('.fr'));const B=[...box.children];let cur=0,tok=0,P=[],glow=new Float32Array(11),sel=-1,on=false,done=false;
 // phone: the agents sit in a circle around the orchestrator, with one short result underneath
 if(ring)[...box.children].forEach((b,i)=>{const a=i/11*TAU-TAU/4,y=Math.sin(a);b.style.left=50+37.5*Math.cos(a)+'%';b.style.top=50+38.5*y+'%';b.classList.add(y<0?'up':'dn');b.dataset.w=y<0?'up':'dn'});
